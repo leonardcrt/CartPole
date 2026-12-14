@@ -44,4 +44,6 @@ class MPC:
     def __call__(self,state):
         self.s0.value = state
         self.problem.solve()
+        if self.u.value is None:        # the solver found no solution
+            return 0.0
         return self.u.value[0, 0]
