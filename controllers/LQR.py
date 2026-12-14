@@ -1,6 +1,7 @@
 import numpy as np
 from cartpole import config
 from scipy.linalg import solve_continuous_are
+import cvxpy as cp
 
 class LQR:
 
@@ -9,7 +10,7 @@ class LQR:
         A,B = linearize()
         Q = np.array([[10, 0, 0,  0],
                     [0,  1, 0,  0],
-                    [0,  0, 10, 0],
+                    [0,  0, 20, 0],
                     [0, 0,  0,  1]])
         R = np.array([[0.1]])
         P = solve_continuous_are(A, B, Q, R)     # solves the Riccati equation
