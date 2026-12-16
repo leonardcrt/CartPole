@@ -6,6 +6,7 @@ from cartpole.visualization import plot_states, animate
 from controllers.pd import PD
 from controllers.LQR import LQR
 from controllers.MPC import MPC
+from controllers.bc_policy import BCPolicy
 
 
 dt=config.DT
@@ -32,9 +33,8 @@ def episode(controller, s0, n_steps=500):
     return np.array(historic)
 
 if __name__ == "__main__":
-    from controllers.MPC import MPC   # only needed for the demo
-    controller = MPC()                # or LQR() / PD
-    historic = episode(controller, s_initial)
+    controller = BCPolicy()                # or LQR() / PD
+    historic = episode(controller, s0)
     plot_states(historic)
     anim = animate(historic)          # keep this variable, otherwise the animation disappears
     plt.show()

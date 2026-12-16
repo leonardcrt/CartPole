@@ -3,6 +3,7 @@ import numpy as np
 from cartpole.simulator import step_RK4
 from cartpole import config
 from controllers.LQR import LQR
+import matplotlib.pyplot as plt
 
 '''simule n épisodes avec LQR et enregistre pour chaque pas l'état/ force/ numéro d'épisode.  Trois tableaux : S (N, 4), A (N,) et E (N,).'''
 
