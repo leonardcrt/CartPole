@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 '''simule n épisodes avec LQR et enregistre pour chaque pas l'état/ force/ numéro d'épisode.  Trois tableaux : S (N, 4), A (N,) et E (N,).'''
 
 
-def collect(n_episodes, theta_max=0.5, seed=1):
+def collect(n_episodes, theta_max=0.5, seed=1,sigma=5):
     controller = LQR()
     rng = np.random.default_rng(seed)                                   # the only rng, created once
     theta_init = rng.uniform(-theta_max, theta_max, size=n_episodes)    # one initial theta per episode
@@ -30,7 +30,7 @@ def collect(n_episodes, theta_max=0.5, seed=1):
             historic_episode.append(episode_number)
 
             # CHANGED: no new rng here, we reuse the one above
-            a_applied = np.clip(action + rng.normal(0, 5), -config.F_MAX, config.F_MAX)
+            a_applied = np.clip(action + rng.normal(0, sigma), -config.F_MAX, config.F_MAX)
             state = step_RK4(state, a_applied)
 
         # CHANGED: keep this episode's arrays, concatenate later

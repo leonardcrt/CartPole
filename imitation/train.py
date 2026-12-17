@@ -15,8 +15,14 @@ def train(S,A,E,n_epochs=40): #On passe 40 fois sur TOUTES les données d'entrai
     n_episodes = E.max() + 1                       # 200 episodes (numbered 0 to 199)
     n_train_episodes = int(0.8 * n_episodes)       # 160
 
-    train_mask = E < n_train_episodes              # True for rows of episodes 0..159
-    val_mask = E >= n_train_episodes               # True for rows of episodes 160..199
+    # épisodes de validation tirés au hasard (et non les derniers)
+    episode_ids = np.unique(E)
+    rng = np.random.default_rng(0)
+    rng.shuffle(episode_ids)
+    n_train_episodes = int(0.8 * len(episode_ids))
+    train_ids = episode_ids[:n_train_episodes]
+    train_mask = np.isin(E, train_ids)    # True pour les lignes d'un épisode d'entraînement
+    val_mask = ~train_mask
 
     S_train, A_train = S[train_mask], A[train_mask]
     S_val, A_val = S[val_mask], A[val_mask]

@@ -24,11 +24,12 @@ def evaluate(controller,n=100,theta_max=0.5,seed=0):
     return taux_succes
 
 if __name__ == "__main__":
-    from controllers.LQR import LQR
-    from controllers.pd import PD
+    lqr = LQR()
+    bc = BCPolicy()          # on charge le modèle une seule fois
 
-    print("LQR :", evaluate(LQR()))
-    print("BC  :", evaluate(BCPolicy()))
-    print("force nulle :", evaluate(lambda state: 0.0))
-    print("PD :", evaluate(PD))
+    print("theta_max   LQR    BC")
+    for theta_max in [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]:
+        taux_lqr = evaluate(lqr, theta_max=theta_max)
+        taux_bc = evaluate(bc, theta_max=theta_max)
+        print(theta_max, taux_lqr, taux_bc)
 

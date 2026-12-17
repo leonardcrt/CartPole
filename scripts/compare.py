@@ -3,7 +3,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from cartpole import config
-from cartpole.simulator import step
+from cartpole.simulator import step_RK4 as step   # même intégrateur que evaluate
+from controllers.bc_policy import BCPolicy
+from imitation.evaluate import evaluate
 from controllers.pd import PD
 from controllers.LQR import LQR
 from controllers.MPC import MPC
@@ -105,9 +107,22 @@ def scenario_short_rail(theta0=0.2, x_max=0.5):
         verdict = "rail respected" if max_x <= x_max + 1e-3 else "rail VIOLATED"
         print(f"{name:<12} max |x| = {max_x:.2f} m -> {verdict}")
 
+def scenario_success_rate(controllers, theta_maxs=(0.5, 0.8), n=300):
+    print("\n=== Scenario 4: success rate, random initial angle in +-theta_max ===")
+    header = f"{'controller':<12}"
+    for t in theta_maxs:
+        header += f"+-{t:<8}"
+    print(header)
+    for name, controller in controllers.items():
+        line = f"{name:<12}"
+        for t in theta_maxs:
+            line += f"{evaluate(controller, n=n, theta_max=t):<10.2f}"
+        print(line)
 
 if __name__ == "__main__":
-    controllers = {"PD": PD, "LQR": LQR(), "MPC": MPC()}
+    controllers = {"PD": PD, "LQR": LQR(), "MPC": MPC(),
+               "BC": BCPolicy("models/bc_lqr.pt"),
+               "DAgger": BCPolicy("models/bc_dagger.pt")}
 
     # warm-up: the first MPC call is slow (cvxpy compiles the problem)
     for controller in controllers.values():
@@ -115,6 +130,7 @@ if __name__ == "__main__":
 
     scenario_small_angle(controllers)
     scenario_max_angle(controllers)
+    scenario_success_rate({k: v for k, v in controllers.items() if k != "MPC"})
     plot_comparison(controllers)
     scenario_short_rail()
     plt.show()
