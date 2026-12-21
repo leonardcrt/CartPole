@@ -4,3 +4,5 @@ scipy
 pytest
 cvxpy
 PyTorch
+stable-baselines3
+gymnasium

@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from cartpole import config
 from cartpole.simulator import step_RK4 as step   # même intégrateur que evaluate
 from controllers.bc_policy import BCPolicy
+from controllers.rl_policy import RLPolicy
 from imitation.evaluate import evaluate
 from controllers.pd import PD
 from controllers.LQR import LQR
@@ -122,7 +123,8 @@ def scenario_success_rate(controllers, theta_maxs=(0.5, 0.8), n=300):
 if __name__ == "__main__":
     controllers = {"PD": PD, "LQR": LQR(), "MPC": MPC(),
                "BC": BCPolicy("models/bc_lqr.pt"),
-               "DAgger": BCPolicy("models/bc_dagger.pt")}
+               "DAgger": BCPolicy("models/bc_dagger.pt"),
+               "PPO": RLPolicy("models/ppo_balance")}
 
     # warm-up: the first MPC call is slow (cvxpy compiles the problem)
     for controller in controllers.values():
