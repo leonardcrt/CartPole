@@ -98,9 +98,9 @@ The same task is learned without any expert: PPO (Stable-Baselines3) interacts w
 
 ![Learning curve](docs/rl_curve.png)
 
-*Training return, moving average over 50 episodes. The maximum is about 500 (500 steps with a reward close to 1).*
+*Training return, moving average over 50 episodes. The dashed line is the return of the LQR in the same environment (497.5, the maximum being 500). PPO reaches it after about 100,000 steps.*
 
-By the end the training return is about 498 out of 500 and every training episode lasts the full 500 steps. The policy is then used as a controller with its deterministic output (the mean of the Gaussian policy), through the same `controller(state)` interface as the other policies, and judged with the same success criterion:
+By the end the training return is about 498 out of 500, level with the LQR, and every training episode lasts the full 500 steps. The policy is then used as a controller with its deterministic output (the mean of the Gaussian policy), through the same `controller(state)` interface as the other policies, and judged with the same success criterion:
 
 | Policy | ±0.5 rad | ±0.8 rad | Time per call [ms] |
 |---|---|---|---|
